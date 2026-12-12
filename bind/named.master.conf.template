@@ -10,6 +10,9 @@ dnssec-policy "mydnshost" {
 		zsk lifetime unlimited algorithm rsasha256 1024;
 	};
 	nsec3param iterations 0 optout no salt-length 0;
+	// Zones with any TTL above this fail to load. Keep in sync with
+	// maxZoneTTL in the workers' bind config, which clamps TTLs to it.
+	max-zone-ttl P4D;
 };
 
 statistics-channels {
